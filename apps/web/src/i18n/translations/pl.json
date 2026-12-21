@@ -9298,7 +9298,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesty", "mr": "merge requesty", "other": "pull requesty" }
+            {
+              "cr": "change requesty",
+              "mr": "merge requesty",
+              "other": "pull requesty"
+            }
           ]
         ],
         "many": [
@@ -9307,7 +9311,11 @@
           [
             "term",
             "select",
-            { "cr": "change requestów", "mr": "merge requestów", "other": "pull requestów" }
+            {
+              "cr": "change requestów",
+              "mr": "merge requestów",
+              "other": "pull requestów"
+            }
           ]
         ],
         "one": [
@@ -9316,7 +9324,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -9325,7 +9337,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesta", "mr": "merge requesta", "other": "pull requesta" }
+            {
+              "cr": "change requesta",
+              "mr": "merge requesta",
+              "other": "pull requesta"
+            }
           ]
         ]
       }
@@ -10103,8 +10119,8 @@
   "636ff2633ab8e813": "Użyj wbudowanego frontendu",
   "e1ee7933d7e81c9e": "Raport o błędach",
   "dc51ec5b41e61ba0": "Strona główna",
-  "a1c2e064ead9e88d": "Nie udało się rozpocząć nowego wątku",
-  "c9f0735ef91f895b": "Projekt jest nadal dostępny. Spróbuj otworzyć szkic ponownie.",
+  "f2b4af56025672c8": "Panel",
+  "29f0824614831f53": "Przegląd",
   "b3036052b23a9f21": "Nie udało się otworzyć linku",
   "967eb96bfc72256f": ["Połącz ponownie ", ["label"], ", aby skonfigurować jego dostawców."],
   "e005ab50ede7a5e6": "Połącz środowisko, aby skonfigurować jego dostawców.",
@@ -13050,6 +13066,9 @@
   "923433741e1c10a2": "Połączono",
   "55deb73d09aefc3a": "Oczekiwanie na zatwierdzenie…",
   "54749e4dbf685fcb": "Ponowne łączenie…",
+  "3250da003a67c48e": "Wybierz do 32 członków projektu.",
+  "b07b9d75aebec21c": "Ta godzina",
+  "f8508fc9c7db919c": "Jedna godzina",
   "98d972592024c01a": "Nie udało się otworzyć linku",
   "66c2203e8ec53f5e": "Nie udało się dodać backendu",
   "54012076139dd46f": "Nie udało się dodać backendu.",
@@ -14771,7 +14790,17 @@
   "ec4bf0bce12d6b9c": "Podlinkowywanie...",
   "3e42814d5a07cf27": "Podlinkuj",
   "2fa87a620c5db1e0": "Podlinkuj pull requesta",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " chce scalić do ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " chce scalić do ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Nie udało się zapisać dostępu opiekuna",
   "0132728080519974": [
     "Nie udało się skopiować linku do ",
@@ -16624,7 +16653,14 @@
   "90084d8fffa782d8": "Powiązane przez Ciebie",
   "d7ed527e069220cf": "Utworzone z tego wątku",
   "8f6d43742110dd63": "Powiązane przez agenta",
-  "a3d03da7c8b9912e": ["powiązano", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "powiązano",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Znalezione w stacku",
   "edd5611a96a67013": "Odrzucone",
   "3d6039f3e56f6448": "Oczekiwanie na stan hosta",
@@ -17403,7 +17439,12 @@
     [
       "count",
       "plural",
-      { "few": "sekundy", "many": "sekund", "one": "sekunda", "other": "sekundy" }
+      {
+        "few": "sekundy",
+        "many": "sekund",
+        "one": "sekunda",
+        "other": "sekundy"
+      }
     ]
   ],
   "ec045fc4902f8611": "Interwał sprawdzania stanu dostawcy",
@@ -18071,6 +18112,57 @@
   "b11c890761d84354": "Lista",
   "493685e264877b13": "Pokazywanie dostępu dla",
   "5b2287f7b10cfa2f": "Offline",
+  "42faa3833abdafcd": "Synchronizacja",
+  "f6c66295449b0cdc": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " na żywo"
+  ],
+  "2da393b5c44dfa5b": "Wysokie obciążenie",
+  "db046871e24073f1": "Dzisiaj",
+  "478e85d1f1cc8d2d": "Dane użycia niedostępne",
+  "9cc9ca4636cf6146": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " tok."
+  ],
+  "2105740b46cddc71": "Wymaga decyzji",
+  "4e96eef2d749f455": "Po uśpieniu",
+  "33db9717f03232b4": "Nieprzeczytane",
+  "d7fd5405856262ab": "Skrzynka",
+  "6e877b0f8c1cf78e": "Bez grupy",
+  "7b639c72736cc5a4": "Przypomnienie",
+  "901e6da1e5becd04": "Gotowe do przeglądu",
+  "070a7d0e32045f40": "Limit zapytań",
+  "a400c4040bb2a105": "Zatwierdzenie",
+  "2d84f2abd5fe5225": "Plan gotowy",
+  "cd510d9826cff631": "Pytanie",
+  "a3e3db5346dd7c0c": "Twoje przypomnienie dobiegło końca. Zostaw ten wątek otwarty, uśpij go ponownie lub dokończ.",
+  "3b32f749c0f474a3": "Otwórz wątek, aby przejrzeć pierwotne żądanie i na nie odpowiedzieć.",
+  "3034816a9b8cac27": "Wynik jest gotowy do przeglądu w oryginalnym wątku.",
+  "3159c4f6f80940f4": "Skrzynka",
+  "3247c7eafc07d2f5": [
+    "Dokończ ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " z",
+    " ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "0abe870ba6d8918f": "Dokończ wszystkie",
+  "2769ade1e5eccf30": "Nowe",
+  "328c62a91a5e9243": "Trwa synchronizacja komputerów",
+  "2677495a56fe2bd2": "Wszystko na bieżąco",
+  "43e6d5b948742ed5": "Grupa",
   "03f150efa96ec728": "Przełącz na Windows",
   "afc05571f465a89b": [
     "Backend WSL nie mógł wystartować: ",
@@ -18107,6 +18199,46 @@
   "5e38f7b8074332c7": ["Usuń opcję ", ["number"]],
   "3679cb3d5dfacae3": "Skopiuj opcje z wbudowanego modelu",
   "d4703b165d6e7c97": "Niestandardowe…",
+  "b188f79bf8ddc3ec": "Istniejąca grupa",
+  "c2cb29128044e0d2": "Nowa grupa",
+  "5f8d1552e8e77abe": "Dodaj do istniejącej grupy",
+  "868ae64de04a02d0": "Nieznany komputer",
+  "2eda7007ced52b10": "Sugestie grup",
+  "0877c38600e9810f": "Lokalne uczenie maszynowe porównuje słowa z tytułów i uczy się na podstawie Twoich istniejących grup. Nic nie jest wysyłane poza aplikację.",
+  "5d99295de36cb50d": "Przywróć odrzucone sugestie",
+  "74855b1be943c9f4": "Powrót do wątków",
+  "f89dc524b18f80ee": "Brak pewnych sugestii w tej chwili. Możesz zgrupować wątki ręcznie lub wrócić, gdy pojawi się więcej powiązanych prac.",
+  "6fd42f7925c05cac": [
+    "Te tytuły mają wspólne słowa z tą grupą:",
+    " ",
+    {
+      "t": "strong",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "."
+  ],
+  "aa1f11ff45b4fc90": [
+    "Te tytuły mają wspólne słowa:",
+    " ",
+    {
+      "t": "strong",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "."
+  ],
+  "f890146a188a88d1": "Nowa grupa",
+  "d56a510f04dca85a": "Dodaj do grupy",
+  "0a75196df2aa988a": "Utwórz grupę",
+  "be7690f6b61f2615": "Przeniesione zostaną tylko zaznaczone wątki",
+  "73f9d8d74f88e8fc": "Włącz Grupy wątków w Labs dla wybranych komputerów i połącz się ponownie z uprawnieniem do organizowania wątków.",
   "a3ff891f04a7a07f": "Wybory",
   "0eef76cf8ecee457": "Dodaj wybór",
   "ee21fef822c4f18b": "Nazwa wyświetlana",
@@ -19092,6 +19224,8 @@
   "03ce9bea5f88ddbd": "Ta aplikacja nie może potwierdzić, że to jeden z Twoich komputerów. Wklejany kod parowania jest tam wysyłany.",
   "30b696434167411f": "Powiązany",
   "80bbda74ee500b82": "Komputer",
+  "d764b779176ac55f": "Zostaw otwarty",
+  "a4041294c608e5de": "Prośba o przegląd",
   "613383a88d730855": "Powiąż kilka środowisk",
   "5b94e4df777b5267": ["Powiąż kilka komputerów z ", ["source"]],
   "7a06c344a44a1337": "Odznacz wszystko",
@@ -19561,6 +19695,8 @@
   ],
   "8e73b883d41d4102": "Wył.",
   "f6a91589456cca50": "Zatwierdzone",
+  "fb894694957ef741": "CI zielone",
+  "a94f4f487f873c7c": "Szkic",
   "c92657bb7f2293ff": "Wymaga zatwierdzenia",
   "f1e5c1be1ac92361": "Zatwierdź",
   "fcb5f3c4d4753326": "To połączenie nie może zatwierdzać poleceń. Użyj klienta, który może korzystać z terminala.",
@@ -21298,6 +21434,119 @@
   ],
   "14c0cbf099871015": "Za",
   "449d7c48b8113f6a": "Dzisiaj",
+  "bd831a78e138f40e": "Znajdź projekt",
+  "9fbb3d2dd833e0b3": "Czas wybudzenia",
+  "46eb70bb834d3134": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " wątek zostanie ukryty"],
+        "few": [["count"], " wątki zostaną ukryte"],
+        "many": [["count"], " wątków zostanie ukrytych"],
+        "other": [["count"], " wątków zostanie ukrytych"]
+      }
+    ]
+  ],
+  "703ff57acf5bf714": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " pozostaje widoczny"],
+        "few": [["count"], " pozostają widoczne"],
+        "many": [["count"], " pozostaje widocznych"],
+        "other": [["count"], " pozostaje widocznych"]
+      }
+    ]
+  ],
+  "83059c62347925fa": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " oczekujące żądanie również zostanie ukryte."],
+        "few": [["count"], " oczekujące żądania również zostaną ukryte."],
+        "many": [["count"], " oczekujących żądań również zostanie ukrytych."],
+        "other": [["count"], " oczekujących żądań również zostanie ukrytych."]
+      }
+    ]
+  ],
+  "e451d00920f58b68": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Uśpij ", ["count"], " projekt do ", ["until"]],
+        "few": ["Uśpij wszystkie ", ["count"], " projekty do ", ["until"]],
+        "many": ["Uśpij wszystkie ", ["count"], " projektów do ", ["until"]],
+        "other": ["Uśpij wszystkie ", ["count"], " projektów do ", ["until"]]
+      }
+    ]
+  ],
+  "0c4c1463722bf38b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Uśpij ", ["count"], " projekt do ", ["until"]],
+        "few": ["Uśpij ", ["count"], " projekty do ", ["until"]],
+        "many": ["Uśpij ", ["count"], " projektów do ", ["until"]],
+        "other": ["Uśpij ", ["count"], " projektów do ", ["until"]]
+      }
+    ]
+  ],
+  "604455a452e722e4": "Zostaw widoczny",
+  "257a53dca8539a36": "Wybierz projekty do ukrycia. Zmiany zostaną zastosowane po potwierdzeniu.",
+  "c507c6635c6fc1e6": "Wybierz wyniki",
+  "7bcf58ed913f9fc2": "Odłóż do",
+  "9c7d09bd50b76565": "Wszystkie projekty pozostaną widoczne",
+  "e86e0b7cee9484b4": "Brak wyboru",
+  "b8de0d1e4aeffa17": "Dotyczy też nowych wątków.",
+  "ca5c390c687e18b3": "Ustawienia projektu uległy zmianie. Sprawdź swój wybór.",
+  "c3849a6affac954a": "Nie udało się zapisać ustawień projektu.",
+  "485a4b1ca416a9b3": ["Uśpij ", ["title"]],
+  "3c1c68c75f0b28f1": "Trwające uruchomienia",
+  "54ecfa06e8fa82bb": "Odłóż wybrane",
+  "20b5ba881f2a96be": "Wybierz przyszły termin",
+  "c77dbeb7f2fcc6ea": [
+    "Uśpij do ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "51bfd309b74a2e34": "<1 min",
+  "2e72604f086cfa26": "Aktywne uruchomienia",
+  "fc581c1b7981cb1d": "Ostatnia aktywność",
+  "35d848fd66382a79": "Uśpij projekty",
+  "217613c7d4c7b3ab": [
+    "Uśpione do ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "f510356291976f4f": "Cofnij",
+  "3a16e63273d7d383": "Projekty",
+  "09c020d185037554": "Otwarte wątki",
+  "c5cd0e1682b54a26": "Brak widocznych projektów w tym wyborze.",
+  "7de6cc7b1fe0d9e6": "Wątki",
+  "2543655df54b5176": "Aktywne",
+  "d34263b6160d1ebb": "Żądania",
+  "39b4070d872d2028": "Uśpij",
+  "a19edfd5d4a6b98f": "Uśpione projekty",
+  "b331747eaa1b01cd": "Przywróć teraz",
+  "084196d20ff3835b": "Tempo limitów",
+  "7fe8f4fcf343f8b5": "Brak bieżących danych o limitach dla tego wyboru.",
+  "006e3299244f11ec": "Pulse",
+  "12931284c1939ba9": [
+    "Uśpij ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "e5ff1b8fe8ba62ee": "Opcje w każdym menu uśpienia, od najbliższych. Dni tygodnia oznaczają najbliższy po dzisiaj.",
   "afdaed9cb0f89a4b": "Zresetuj opcje uśpienia do domyślnych",
   "66a753ad66627601": "Minione na dzisiaj",
@@ -21813,6 +22062,24 @@
   "80d58a3fd4e4212a": "Projekt",
   "de770505be25f1ff": "Folder",
   "ada7b9a4d96959d2": "Wątek",
+  "204167c06dc9fb6e": "Status",
+  "e9f24a375252845b": "Wiek / wybudzenie",
+  "9053e179043d6fe4": "Żadne wątki nie pasują do tego widoku.",
+  "fac95976691567d7": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " / ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " otwartych · dokończone ukryte"
+  ],
+  "3fe9728594a7340c": "Wyczyść filtry",
+  "9061c9db0c7c9863": "Zmień nazwę grupy",
+  "1634e50a210ab224": "Rozwiąż grupę…",
   "3c0300c97b7abfeb": [
     {
       "i": 1,
@@ -22331,6 +22598,10 @@
   "19eb5d33bba23381": "Brama MCP jest wyłączona, więc agenci nie korzystają z tych logowań.",
   "412211be51fc42c1": "Brama MCP jest wyłączona. Włącz ją w Laboratorium, aby korzystać tu z logowań.",
   "96a93da2b0cbb58c": "Otwórz Laboratorium",
+  "cc61c0e08d01bcfe": "Wszystkie",
+  "c88195614589a1da": "Wybudzone",
+  "0308bab3285da649": "Uśpione",
+  "ec9be44af75f2bc1": "Ciche 3d+",
   "1513719fec2eab1c": "Zalogowane",
   "09699211838572a5": "Wymagają logowania",
   "4cfc9c05b5b568d7": "Inne serwery",
@@ -22513,6 +22784,15 @@
   "f08f50f15e5fb4d4": "Zarządzaj kluczem",
   "a00f790f49e96b07": "Nie pobrano",
   "5d91deb6e6c5cb88": "Gotowy",
+  "dd0e66edfc365dd3": ["Zaznacz ", ["title"]],
+  "051c299faaea96d1": "Grupy",
+  "e84c63c6805cf289": "Sugestie",
+  "fdc22880521bfd95": "Brak grup",
+  "06cc09ad0ac1bb69": "Przejrzyj ciche wątki",
+  "0bc03c19af94b1b4": "Skup się tutaj",
+  "19f49d6dd1bd57a7": "Wszystkie komputery",
+  "9c32433780998dba": "Grupuj…",
+  "4f113bb0bc732b3d": "Wyczyść",
   "d659486fcc3a2f0b": [
     "Pierwsze dyktowanie użyje ",
     ["label"],
@@ -23044,7 +23324,7 @@
   "5d79960ab601b701": "Wybierz skrót",
   "2fbd421139ce3c29": "Wstecz",
   "c4828c33d09ed09c": "Do przodu",
-  "18600b36873c0a35": "Strona główna T3 Code",
+  "86fb10c3c29624a0": "Panel",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -23221,6 +23501,68 @@
     ]
   ],
   "5d951bbad16901a1": "Przypięty",
+  "b1bde7ba0e1adb32": "Zarządzaj grupami",
+  "2bbf0ffa4ce88acf": "Przeglądaj wątki",
+  "a5c510be6394cee8": "Wszystkie wątki",
+  "eb61a3b5f74c6a29": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " wymaga Twojej uwagi"],
+        "few": [["count"], " wymagają Twojej uwagi"],
+        "many": [["count"], " wymaga Twojej uwagi"],
+        "other": [["count"], " wymaga Twojej uwagi"]
+      }
+    ]
+  ],
+  "4c48c4eba49da3b2": "Brak żądań",
+  "8a5a25a86386d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " cichy od 3+ dni"],
+        "few": [["count"], " ciche od 3+ dni"],
+        "many": [["count"], " cichych od 3+ dni"],
+        "other": [["count"], " cichych od 3+ dni"]
+      }
+    ]
+  ],
+  "e8bee3cebd67cd0a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " bez grupy"],
+        "few": [["count"], " bez grupy"],
+        "many": [["count"], " bez grupy"],
+        "other": [["count"], " bez grupy"]
+      }
+    ]
+  ],
+  "c6edb93c018fc296": "Wszystkie otwarte wątki",
+  "669e7630bfebf498": [
+    ["awake"],
+    " aktywne · ",
+    ["snoozed"],
+    " uśpione · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " projekt"],
+        "few": [["count"], " projekty"],
+        "many": [["count"], " projektów"],
+        "other": [["count"], " projektów"]
+      }
+    ]
+  ],
+  "9493d42e036ed159": "Znajdź wątki",
+  "9bfef7e9995d2dfe": "Znajdź wątki…",
+  "77b412babfa42110": "Wszystkie komputery",
+  "23fd5cfab259f5e1": "Zaznacz widoczne wątki",
+  "0e9ffd524fc0f0ba": "Zarządzaj grupą",
   "c44f94c59e5d5430": [
     [
       "count",
@@ -23248,8 +23590,107 @@
   "9f20632581a1de90": "Przypnij",
   "fcd14f3717170dae": "Odepnij",
   "8e800a9dfe7f9487": "Dokończ",
+  "0a71cbf6e956724e": "Pokaż grupę",
+  "10702fec53746dce": "Synchronizowanie komputerów…",
+  "998a98e566ea871d": "Nie ma tu żadnych żądań ani przypomnień.",
+  "1a3cc706290a897b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Oczekiwanie na ", ["count"], " subagenta"],
+        "few": ["Oczekiwanie na ", ["count"], " subagenty"],
+        "many": ["Oczekiwanie na ", ["count"], " subagentów"],
+        "other": ["Oczekiwanie na ", ["count"], " subagentów"]
+      }
+    ]
+  ],
+  "b52e57d0c56118a0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Aktywne uruchomienie z ", ["count"], " subagentem"],
+        "few": ["Aktywne uruchomienie z ", ["count"], " subagentami"],
+        "many": ["Aktywne uruchomienie z ", ["count"], " subagentami"],
+        "other": ["Aktywne uruchomienie z ", ["count"], " subagentami"]
+      }
+    ]
+  ],
+  "cfadc17cd3ded991": "Zatwierdzenie",
+  "25971e402fcc1858": "Odpowiedź",
+  "4d04bf9a6c45879e": "Gość",
+  "07d225dd405d3055": "Plan gotowy",
+  "1540d406b8621a27": "Limit zapytań",
+  "1168d0b54232a485": "Niepowodzenie",
+  "3de97f48fc08fea5": "Obudzony",
+  "34ef403e58538506": "Nieprzeczytane",
+  "ff1728d6a7065373": "Pracuje",
+  "5fa281c639117f55": "Uruchamianie",
+  "ee2e4562ff3c6874": "Oczekuje",
+  "515da1d82d6d5f04": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " synchronizuje się"
+  ],
+  "a7c1b05e02bf7f52": "Komputer synchronizuje się",
+  "4230b4916e5e91f7": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " łączy się ponownie"
+  ],
+  "90682ae4a4c3d8d2": "Komputer łączy się ponownie",
+  "e416b1a64f13d74d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " rozłączył się podczas pracy"
+  ],
+  "1b3165c4b1a48045": "Komputer rozłączył się podczas pracy",
+  "c69037861ee755c7": "Uruchamianie sesji dostawcy",
+  "474bfe7b15ace9a9": "Oczekiwanie na delegowany wątek",
+  "8b4664c8e6851576": "Oczekiwanie na zadanie w tle",
+  "84b163796d7a6547": "Działa na połączonym komputerze",
+  "e87af7d5dc199626": "Aktywne uruchomienie",
+  "6d7ada707cae4c31": "Konflikty",
+  "4dd2dbf710ffe71b": "Błąd CI",
   "dd46b84dfd8849bd": "Cofnij dokończenie",
   "5c3e33c17a1c7cf2": "Obudź",
+  "2fc9c2d40c2a4ec2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Dokończyć ",
+          ["count"],
+          " zaznaczony wątek? Każdy dokończony wątek można cofnąć z poziomu powiadomienia."
+        ],
+        "few": [
+          "Dokończyć ",
+          ["count"],
+          " zaznaczone wątki? Każdy dokończony wątek można cofnąć z poziomu powiadomienia."
+        ],
+        "many": [
+          "Dokończyć ",
+          ["count"],
+          " zaznaczonych wątków? Każdy dokończony wątek można cofnąć z poziomu powiadomienia."
+        ],
+        "other": [
+          "Dokończyć ",
+          ["count"],
+          " zaznaczonych wątków? Każdy dokończony wątek można cofnąć z poziomu powiadomienia."
+        ]
+      }
+    ]
+  ],
+  "f66c599a3a43168f": "Te wątki uległy zmianie. Sprawdź zaznaczenie i spróbuj ponownie.",
+  "8cfd1cdbc773df82": "Teraz działają",
   "f8fec76a8dea38d4": "Niewysłany szkic",
   "b0b811c800c8af57": "Odepnij wątek",
   "4851fe12e61ec84b": "Ukryj powiadomienie o obudzeniu",
@@ -24001,6 +24442,250 @@
     ]
   ],
   "19ace67a44293eba": "Użycie",
+  "aed763efb0a6d555": "Nowy wątek",
+  "68ed5255df1ea299": [
+    ["remaining"],
+    "% pozostało, ",
+    ["timeLeft"],
+    "% okna pozostało (znacznik = równe tempo). Reset za ",
+    ["resetText"],
+    "."
+  ],
+  "cb4d00e0cf161329": [
+    ["remaining"],
+    "% pozostało, ",
+    ["timeLeft"],
+    "% okna pozostało (znacznik = równe tempo)."
+  ],
+  "c197f5cbd809375c": [["remaining"], "% pozostało. Reset za ", ["resetText"], "."],
+  "f97dad6ec0b2b26a": [["remaining"], "% pozostało."],
+  "6360182eb38342ef": [["points"], " p.p."],
+  "4bcb32d7f4baeba5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " dostępny reset"],
+        "few": [["count"], " dostępne resety"],
+        "many": [["count"], " dostępnych resetów"],
+        "other": [["count"], " dostępnych resetów"]
+      }
+    ]
+  ],
+  "e5cbcabcad082ef3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " reset 5 godz."],
+        "few": [["count"], " resety 5 godz."],
+        "many": [["count"], " resetów 5 godz."],
+        "other": [["count"], " resetów 5 godz."]
+      }
+    ]
+  ],
+  "7cc717a224ab1087": "Wykorzystaj teraz",
+  "95c5ecfa716e1b78": "Zapas",
+  "844bcaadbf7e217f": "W tempie",
+  "fb5000ed15a69129": "Napięta sesja",
+  "1a39885e2992efb1": "Oszczędzaj",
+  "3ef5c308620f2dd2": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "% pozostało"
+  ],
+  "f769de84d1b1107c": [
+    "5 godz. ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "% · ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "3124ea443f4c3b8e": [
+    "5 godz. ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "% pozostało"
+  ],
+  "cc457596ac53bd2b": [
+    "Reset za ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "93a449fd1c71ffd9": [
+    "wyg. ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "0d3f64181c366f27": [
+    "Największy zapas:",
+    " ",
+    {
+      "t": "strong",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    " ",
+    "(",
+    {
+      "i": 3,
+      "v": "v"
+    },
+    "% pozostało ·",
+    " ",
+    {
+      "t": "Plural",
+      "i": 4,
+      "d": {
+        "b": {
+          "one": {
+            "t": "C5",
+            "i": 5,
+            "c": [
+              {
+                "i": 6,
+                "v": "v"
+              },
+              " reset wygasa za",
+              " ",
+              {
+                "i": 7,
+                "v": "v"
+              }
+            ]
+          },
+          "few": [
+            {
+              "i": 5,
+              "v": "v"
+            },
+            " resety, następny wygasa za",
+            " ",
+            {
+              "i": 6,
+              "v": "v"
+            }
+          ],
+          "many": [
+            {
+              "i": 5,
+              "v": "v"
+            },
+            " resetów, następny wygasa za",
+            " ",
+            {
+              "i": 6,
+              "v": "v"
+            }
+          ],
+          "other": [
+            {
+              "i": 5,
+              "v": "v"
+            },
+            " resetów, następny wygasa za",
+            " ",
+            {
+              "i": 6,
+              "v": "v"
+            }
+          ]
+        },
+        "t": "p"
+      }
+    },
+    ")"
+  ],
+  "8192b0bfc1dcfe54": [
+    "Największy zapas:",
+    " ",
+    {
+      "t": "strong",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    " ",
+    "(",
+    {
+      "i": 3,
+      "v": "v"
+    },
+    "% pozostało, reset za ",
+    {
+      "i": 4,
+      "v": "v"
+    },
+    ", +",
+    {
+      "i": 5,
+      "v": "v"
+    },
+    "% poniżej tempa)"
+  ],
+  "8ce19808a8a7b290": [
+    "Największy zapas:",
+    " ",
+    {
+      "t": "strong",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    " ",
+    "(",
+    {
+      "i": 3,
+      "v": "v"
+    },
+    "% pozostało)"
+  ],
+  "06de1f6f47bd8fa3": "Wszystkie okna dostawców są w tempie lub napięte.",
+  "a7c04585baa846e9": "Wszystkie limity",
+  "e97775356c7b6491": "Otwórz dzienne użycie i limity dostawców",
+  "41f63ee61c77fd3e": [
+    "Dzisiejsze wydatki i tokeny zaraportowane przez ",
+    ["reporting"],
+    " z ",
+    ["total"],
+    " komputerów"
+  ],
+  "32d87fd3fb96dca0": "Dzisiejsze wydatki i tokeny na połączonych komputerach",
+  "ca4c9a2f87404e30": "Komputery",
+  "353bf903a51595ac": [
+    [
+      "total",
+      "plural",
+      {
+        "one": [["reporting"], "/", ["total"], " komputer"],
+        "few": [["reporting"], "/", ["total"], " komputery"],
+        "many": [["reporting"], "/", ["total"], " komputerów"],
+        "other": [["reporting"], "/", ["total"], " komputerów"]
+      }
+    ]
+  ],
+  "a65ad03dda72be9a": "Wszystkie",
+  "0eab238e81bbea44": "Ponowne łączenie",
   "735721dc1728e03f": [
     "Szacunek API wyklucza ",
     {
@@ -24256,6 +24941,87 @@
   "5d8d278ff828102d": "Wszystkie workflowy",
   "3b0f1659172107e4": "Wszystkie rodzaje",
   "33f61ceb98a7f91d": "Od najstarszych",
+  "9e1c076f1b763ad3": "Na połączonych komputerach",
+  "e27144b6f0ba02bc": [
+    "Skupienie na ",
+    {
+      "t": "strong",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    " ·",
+    " ",
+    {
+      "i": 3,
+      "v": "v"
+    },
+    " / ",
+    {
+      "i": 4,
+      "v": "v"
+    },
+    " otwartych ·",
+    " ",
+    {
+      "t": "Plural",
+      "i": 5,
+      "d": {
+        "b": {
+          "one": {
+            "t": "C6",
+            "i": 6,
+            "c": [
+              {
+                "i": 7,
+                "v": "v"
+              },
+              " żądanie poza skupieniem"
+            ]
+          },
+          "few": [
+            {
+              "i": 6,
+              "v": "v"
+            },
+            " żądania poza skupieniem"
+          ],
+          "many": [
+            {
+              "i": 6,
+              "v": "v"
+            },
+            " żądań poza skupieniem"
+          ],
+          "other": [
+            {
+              "i": 6,
+              "v": "v"
+            },
+            " żądań poza skupieniem"
+          ]
+        },
+        "t": "p"
+      }
+    }
+  ],
+  "e31e743cd1867768": "Wyjdź ze skupienia",
+  "9e06624808b38023": "Grupy wątków są wyłączone na niektórych komputerach",
+  "bed981c6b2b995c9": "Włącz Grupy wątków w Labs dla każdego komputera, który chcesz uporządkować. Jego agenty również mogą odczytywać i zmieniać grupy. Sam decydujesz, czy włączyć tę funkcję.",
+  "d95855c349d15cb6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " wątek"],
+        "few": [["count"], " wątki"],
+        "many": [["count"], " wątków"],
+        "other": [["count"], " wątków"]
+      }
+    ]
+  ],
   "fafb84c35e1cd95d": "Od najnowszych",
   "5609160185fd6322": [
     "zadane",
@@ -24331,6 +25097,7 @@
   "b64bad46b0393fcc": "czytaj uruchomienie",
   "8779da9f65deb1b4": "filtruj",
   "115c69de3202f664": "Otwórz",
+  "748bdfca24e20ff4": "Ten sam checkout",
   "a7cada74ffde72c4": [
     [
       "count",
@@ -24570,6 +25337,23 @@
   "819c3ca502415a0b": "Lokalne środowisko jest wyłączone.",
   "79183ccad52902e4": "Wejście terminala",
   "44d5235a44eca3e1": "Historia przewijania terminala",
+  "cc106f54a593293f": "Nieprawidłowy plik sesji Core.",
+  "b403a6d118c43319": "Nie udało się zaimportować wszystkich odroczeń. Sprawdź pozostałe reguły lokalne.",
+  "9c9a6ea7c8960867": "Core",
+  "fbcc2fc5d296ba52": "Limit niedostępny",
+  "788d544da2df7d62": "Otwórz plik sesji Core",
+  "a73bf41c1bb5afd8": [
+    "Importuj lokalne uśpienia (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ")"
+  ],
+  "540ff88d23be5034": ["Podsumowanie wątku ", ["title"]],
+  "6db6491ad27026c9": "Cel",
+  "59f7e2c223e4535e": "Postęp",
+  "613363b2c46e8f1a": "Twoje zadanie",
   "b10c32722fb81062": ["Slajd ", ["number"]],
   "d27c0abf15356201": "Ta przeglądarka nie potrafi rysować slajdów.",
   "687612b219717474": "Podgląd ograniczony do prezentacji od 1 do 500 slajdów.",
@@ -25427,8 +26211,21 @@
   "a0a40e4f3b7652dd": [["label"], ": wpisy"],
   "6bfbb7478e35f0f6": "słownik",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" przez ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " przez ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Nie udało się wstawić instrukcji umiejętności. Wybierz kompletny, czytelny lokalny plik umiejętności.",
   "c626556267b04869": "Nie wysłano podyktowanej wiadomości. Zabezpiecz lub usuń klucze w pierwotnej wersji roboczej i wyślij ponownie.",
@@ -25452,11 +26249,21 @@
     " w ustawieniach Kontroli wersji."
   ],
   "a21254b9f28477f8": ["Konto ", ["label"], " dla ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Domyślne (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Domyślne (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Domyślne",
   "9074ac3bf0bf490a": [
     "Ten login nie jest już zalogowany, więc ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " używa konta domyślnego."
   ],
   "4e1b110c75783939": "Usuń nadpisanie",

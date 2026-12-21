@@ -26,6 +26,7 @@ import { DraftId, readComposerDraftPrompt, useComposerDraftStore } from "~/compo
 import { __setClientSettingsForTests } from "~/hooks/useSettings";
 import { useRightPanelStore } from "~/rightPanelStore";
 import { getRouter } from "~/router";
+import { readProject } from "~/state/entities";
 import { buildAskAboutPullRequestHandoff } from "~/components/pullRequest/pullRequestDetail.logic";
 import { writeHandoffToComposer } from "~/components/pullRequest/usePullRequestActions";
 import { openThreadPopout, threadPopoutWindow } from "~/threadPopoutStore";
@@ -453,7 +454,11 @@ it("a draft opened with a pull request chip starts with the caret after the chip
     // AppRoot brings its own router.
     router: false,
   });
-  await expect.element(page.getByText("render", { exact: true }).first()).toBeVisible();
+  // `/` is the dashboard in this fork: it renders only once the shell snapshot lists an active project.
+  await expect.element(page.getByRole("heading", { name: "Dashboard", exact: true })).toBeVisible();
+  await vi.waitFor(() =>
+    expect(readProject(scopeProjectRef(ENVIRONMENT_ID, PROJECT_ID))).not.toBeNull(),
+  );
 
   // Mirrors "Ask a question": open a new draft, then write the handoff once navigation resolves.
   const draftId = DraftId.make("draft-52584");
@@ -477,6 +482,7 @@ it("a draft opened with a pull request chip starts with the caret after the chip
       }),
     );
   });
+  await expect.element(page.getByText("render", { exact: true }).first()).toBeVisible();
   const editor = page.getByTestId("composer-editor");
   await expect.element(editor.getByRole("button", { name: /#7/ })).toBeVisible();
   await expect.element(editor).toHaveFocus();
