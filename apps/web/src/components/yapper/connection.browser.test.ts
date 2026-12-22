@@ -33,6 +33,24 @@ it("only calls when asked and passes the thread, mute and hang-up on", async () 
   ]);
 });
 
+it("hangs up during mute and ignores the late mute response", async () => {
+  const { app, fetch } = fakeYapper();
+  const gate = Promise.withResolvers<void>();
+  using _fetch = stubGlobal("fetch", async (url: string, init: RequestInit) => {
+    const result = await fetch(url, init);
+    if (url.endsWith("/mute")) await gate.promise;
+    return result;
+  });
+  const store = createYapperStore("t3code://app");
+  app.call = { ...idle, phase: "active" };
+  await store.refresh();
+  const mute = store.setMuted(true);
+  await store.end();
+  gate.resolve();
+  await mute;
+  expect(store.read()).toMatchObject({ busy: false, refused: false, call: { phase: "ending" } });
+});
+
 it("shows a call that was started elsewhere instead of a second one", async () => {
   const { app, fetch } = fakeYapper();
   using _fetch = stubGlobal("fetch", fetch);

@@ -21,6 +21,7 @@ export function createYapperStore(origin: string) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   // An answer that was asked for before a command must not undo its result.
   let commands = 0;
+  let pending: "start" | "mute" | "end" | null = null;
   const listeners = new Set<() => void>();
 
   function update(patch: Partial<State>) {
@@ -39,6 +40,8 @@ export function createYapperStore(origin: string) {
     timer = setTimeout(() => void refresh(), running ? 1_000 : 15_000);
   }
   async function connect() {
+    // The desktop custom frontend directory must be private and writable.
+    // Bundled and remotely hosted frontends cannot publish a local session.
     const response = await fetch("/.yapper-session.json", {
       cache: "no-store",
       credentials: "omit",
@@ -64,24 +67,30 @@ export function createYapperStore(origin: string) {
     }
   }
   async function run(
+    kind: "start" | "mute" | "end",
     command: (active: YapperClient) => Promise<Call>,
     worked: (call: Call) => boolean,
   ): Promise<void> {
-    if (!client || state.busy) return;
+    if (!client || (pending && !(kind === "end" && pending === "mute"))) return;
     const active = client;
-    commands += 1;
+    pending = kind;
+    const generation = ++commands;
     update({ busy: true, refused: false });
     let done = true;
     try {
-      update({ call: await command(active) });
+      const call = await command(active);
+      if (generation !== commands) return;
+      update({ call });
     } catch {
       done = false;
     }
+    if (generation !== commands) return;
+    pending = null;
     update({ busy: false });
     // After a refusal or timeout only Yapper knows what happened.
     if (done) schedule();
     else await refresh();
-    if (state.call && !worked(state.call)) update({ refused: true });
+    if (generation === commands && state.call && !worked(state.call)) update({ refused: true });
   }
 
   function wake() {
@@ -113,16 +122,19 @@ export function createYapperStore(origin: string) {
     /** Starts a paid call: only ever from a click or key press of the user. */
     start: (thread: CallThread | null) =>
       run(
+        "start",
         (active) => active.start(thread),
         (call) => call.phase !== "idle",
       ),
     setMuted: (muted: boolean) =>
       run(
+        "mute",
         (active) => active.mute(muted),
         (call) => call.phase !== "active" || call.muted === muted,
       ),
     end: () =>
       run(
+        "end",
         (active) => active.end(),
         (call) => call.phase === "ending" || call.phase === "idle",
       ),
