@@ -1,6 +1,6 @@
 import { expect, it } from "vite-plus/test";
 import { stubGlobal } from "../../../test/render";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { createYapperStore } from "./connection";
 import { fakeYapper, idle, session } from "../../../test/fakeYapper";
 

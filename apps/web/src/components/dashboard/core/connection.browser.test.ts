@@ -15,7 +15,8 @@ import {
 } from "./connection";
 import { pulseChoice } from "./pulse";
 import { QuotaKeyUnavailable } from "./quotaKey";
-import { EnvironmentId, ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { LimitPresentations } from "@t3tools/shared/usageLimits";
 import { activeRules } from "./rules";
 
