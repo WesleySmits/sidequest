@@ -4454,9 +4454,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                           break;
                         case "pinned-divider":
                           if (
-                            projectFolders === null ||
-                            activeThreads.length > 0 ||
-                            hasProjectFolders
+                            projectFolders === null
+                              ? needsThreads.length > 0
+                              : activeThreads.length > 0 || hasProjectFolders
                           ) {
                             items.push(
                               <SidebarSectionHeader
