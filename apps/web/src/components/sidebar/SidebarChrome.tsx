@@ -22,6 +22,7 @@ import {
 import { hasMcpFailuresAtom } from "../../state/presentation";
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import { cn } from "../../lib/utils";
+import { T3Wordmark } from "../T3Wordmark";
 import { useIssuesSupported, usePullRequestsSupported } from "../../state/environments";
 import {
   resolveEnvironmentIdentificationPillLabel,
@@ -194,10 +195,25 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
 }
 
 function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
+  if (import.meta.env.VITE_PRIVATE_DESKTOP === "1") {
+    const productName = "Code";
+    return (
+      <span className="inline-flex min-w-0 items-baseline gap-1 text-sm font-medium tracking-tight">
+        <T3Wordmark aria-label="T3" className="h-[1cap] w-auto shrink-0" />
+        <span
+          className={cn(
+            "truncate [text-box:trim-both_cap_alphabetic] supports-[text-box:trim-both_cap_alphabetic]:py-1",
+            onBackdrop ? "text-white/70" : "text-muted-foreground",
+          )}
+        >
+          {productName}
+        </span>
+      </span>
+    );
+  }
   return (
     <span
       aria-hidden="true"
-
       className={cn(
         "h-6 w-[92px] shrink-0 bg-current [mask:url('/sidequest.svg')_center/contain_no-repeat]",
         onBackdrop ? "text-white" : "text-foreground",

@@ -1375,6 +1375,15 @@ describe("sidebar thread card layout", () => {
     await screen.rerender(view());
     expect(ids()).not.toContain("0");
     await expect.element(screen.getByRole("button", { name: /^Idle\s*2$/ })).toBeVisible();
+    vi.mocked(useQuietThreadShells).mockReturnValue([{ ...result, lastVisitedAt: end }]);
+    await screen.rerender(view());
+    await expect.element(screen.getByText("Needs you")).not.toBeInTheDocument();
+    await expect.element(screen.getByText("Pinned")).not.toBeInTheDocument();
+    await expect.element(idle).toBeVisible();
+    vi.mocked(useQuietThreadShells).mockReturnValue([result]);
+    await screen.rerender(view());
+    await expect.element(screen.getByRole("button", { name: /^Needs you\s*1$/i })).toBeVisible();
+    await expect.element(screen.getByText("Idle")).not.toBeInTheDocument();
   });
   it("shows the running subagents badge on a Working thread with no pending background tasks", async () => {
     await using _viewport = await useDesktopViewport();

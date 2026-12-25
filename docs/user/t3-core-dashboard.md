@@ -6,6 +6,12 @@ The custom dashboard and adapter contributions use the repository's [MIT license
 
 The dashboard starts in local mode. Connecting enables Pulse, project snooze writes and quota reporting while the desktop chat shell is open. The web and mobile clients stay unchanged. No T3 Code server or preload patch is required.
 
+## Update an existing private desktop build
+
+From the fork root, run `VITE_PRIVATE_DESKTOP=1 pnpm --dir apps/web run build` for personal use with the upstream header. Keep this build private. Distributed builds must use the default fork branding.
+
+Run `bash scripts/install-dashboard.sh "/absolute/path/to/desktop/dist"` and reload the desktop window. The installer keeps the directory private (0700), preserves the adapter session and publishes the new index after its assets. Replacing the directory or copying its permissions from a build can prevent the adapter from starting and disable project snooze.
+
 ## Set up the connection
 
 1. Use a local Core build with the v1 project, overview and quota APIs. Follow Core's install guide to configure T3 access and, separately, any peer sync. Use the IPv4 loopback listener. Include `dashboard` in the expected quota sources if you track reporting coverage.
