@@ -10,6 +10,7 @@ const LANGUAGE_NAMES: Readonly<
   fr: { native: "Français", english: "French" },
   ja: { native: "日本語", english: "Japanese" },
   ko: { native: "한국어", english: "Korean" },
+  nl: { native: "Nederlands", english: "Dutch" },
   pl: { native: "Polski", english: "Polish" },
   "pt-BR": { native: "Português (Brasil)", english: "Portuguese (Brazil)" },
   ru: { native: "Русский", english: "Russian" },

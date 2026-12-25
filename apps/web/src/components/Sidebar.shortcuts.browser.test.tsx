@@ -72,4 +72,12 @@ it("keeps custom thread shortcuts working after the composer takes focus", async
   input.focus();
   await userEvent.keyboard("{Meta>}1{/Meta}");
   expect(app.router.history.location.pathname).toBe(path(second.id));
+
+  input.setAttribute("data-keybinding-capture", "");
+  await userEvent.keyboard("{Control>}{Shift>}d{/Shift}{/Control}");
+  expect(app.router.history.location.pathname).toBe(path(second.id));
+  await userEvent.click(composer);
+  await userEvent.keyboard("{Control>}{Shift>}d{/Shift}{/Control}");
+  await vi.waitFor(() => expect(app.router.history.location.pathname).toBe("/"));
+  await expect.element(page.getByRole("heading", { name: "Dashboard", exact: true })).toBeVisible();
 });

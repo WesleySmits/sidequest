@@ -43,9 +43,10 @@ import { ThreadGroupIcon } from "./ProjectFavicon";
 const GroupIconEditor = lazy(() => import("./ThreadGroupIconEditor"));
 
 type Thread = EnvironmentThreadShell;
-type Request =
+type GroupRequest =
   | { kind: "add"; threads: readonly Thread[] }
   | { kind: "rename" | "dissolve"; threads: readonly Thread[]; group: ThreadGroup };
+type Request = GroupRequest & { onApplied?: (threads: readonly Thread[]) => void };
 
 const useRequest = create<{ request: (Request & { key: string }) | null }>(() => ({
   request: null,
@@ -255,6 +256,7 @@ function ThreadGroupDialog({ request, close }: { request: Request; close: () => 
     releaseCreated?.();
     release();
     if (failed.length === 0) {
+      request.onApplied?.(request.threads);
       close();
       return;
     }

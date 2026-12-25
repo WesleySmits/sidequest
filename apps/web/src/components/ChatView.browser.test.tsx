@@ -430,7 +430,7 @@ it("a stashed prompt ending in a file chip restores with the chip", async () => 
 it("a draft opened with a pull request chip starts with the caret after the chip", async () => {
   using _environment = installFakeEnvironment([]);
   await using app = await openApp("/");
-  await expect.element(page.getByText("render", { exact: true }).first()).toBeVisible();
+  await expect.element(page.getByRole("heading", { name: "Dashboard", exact: true })).toBeVisible();
 
   // Mirrors "Ask a question": open a new draft, then write the handoff once navigation resolves.
   const draftId = DraftId.make("draft-52584");
@@ -454,6 +454,7 @@ it("a draft opened with a pull request chip starts with the caret after the chip
       }),
     );
   });
+  await expect.element(page.getByText("render", { exact: true }).first()).toBeVisible();
   const editor = page.getByTestId("composer-editor");
   await expect.element(editor.getByRole("button", { name: /#7/ })).toBeVisible();
   await expect.element(editor).toHaveFocus();
