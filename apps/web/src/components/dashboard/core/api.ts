@@ -1,5 +1,5 @@
 import * as S from "effect/Schema";
-import { map } from "effect/Array";
+import * as Arr from "effect/Array";
 
 const id = S.String.check(S.isPattern(/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/));
 const time = S.String.check(
@@ -128,7 +128,7 @@ export function createCoreClient(input: unknown, primaryId = "local") {
     ...item
   }: T) => ({
     ...item,
-    members: map(members, desktopRef),
+    members: Arr.map(members, desktopRef),
   });
   async function request(
     path: string,
@@ -173,7 +173,7 @@ export function createCoreClient(input: unknown, primaryId = "local") {
         quota: {
           accounts: result.quota.accounts.map((account) => ({
             ...account,
-            environmentIds: map(account.environmentIds, toDesktop),
+            environmentIds: Arr.map(account.environmentIds, toDesktop),
           })),
         },
       };
