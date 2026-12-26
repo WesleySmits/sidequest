@@ -1,3 +1,5 @@
+import type { FocusQueue } from "./focusQueue";
+import { Capacity } from "./DashboardFocus";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { partitionThreadList } from "@t3tools/client-runtime/state/thread-list";
@@ -12,7 +14,7 @@ import { readCore, useCore, writeCore } from "./core/connection";
 import { membersOf, matchingRules } from "./core/rules";
 import { pulseChoice } from "./core/pulse";
 import { SummaryRow } from "./core/ThreadSummary";
-import { useEffectiveRules, useSnoozeGroups } from "./useProjectRules";
+import { useEffectiveRules, type useSnoozeGroups } from "./useProjectRules";
 import { ProjectSnoozeEditor } from "./ProjectSnoozeEditor";
 import { useClientSettings } from "../../hooks/useSettings";
 import type { EnvironmentPresentation } from "../../state/environments";
@@ -66,6 +68,9 @@ function focusEditor(node: HTMLDivElement | null) {
 }
 
 export function DashboardProjects({
+  groups,
+  queue,
+  onPick,
   threads,
   delegatedUnderParent,
   snapshot,
@@ -77,6 +82,12 @@ export function DashboardProjects({
   nowIso,
   guidance,
 }: {
+  groups: readonly Pick<
+    ReturnType<typeof useSnoozeGroups>[number],
+    "key" | "label" | "memberProjectRefs"
+  >[];
+  queue: FocusQueue;
+  onPick: (key: string) => void;
   threads: readonly EnvironmentThreadShell[];
   delegatedUnderParent: ReadonlySet<string>;
   snapshot: DashboardSnapshot;
@@ -88,7 +99,6 @@ export function DashboardProjects({
   nowIso: string;
   guidance: DashboardQuotaBurnGuidance;
 }) {
-  const groups = useSnoozeGroups();
   const locale = useLocale();
   const gt = useGT();
   const timestampFormat = useClientSettings((s) => s.timestampFormat);
@@ -109,6 +119,19 @@ export function DashboardProjects({
   const partition = partitionThreadList({ threads, delegatedUnderParent, now: nowIso });
   const machineLabels = new Map(environments.map((env) => [env.environmentId, env.label]));
   const index = new Map<string, Member>();
+  const [query, setQuery] = useState("");
+  const machineScope = new Map(
+    core.projects?.projects.flatMap((p) =>
+      p.members.map((m) => [memberKey(m), p.snoozeScope] as const),
+    ),
+  );
+  const byMember = new Map<string, FocusQueue["rows"]>();
+  for (const entry of queue.rows) {
+    const key = memberKey(entry.thread);
+    const bucket = byMember.get(key) ?? [];
+    bucket.push(entry);
+    byMember.set(key, bucket);
+  }
   const rows = groups.map((group) => {
     const until = groupDeadline(group, snoozes);
     const members = group.memberProjectRefs.map((ref) => {
@@ -127,6 +150,16 @@ export function DashboardProjects({
     });
     return {
       id: projectRuleKey(group),
+      machines: [
+        ...new Set(
+          group.memberProjectRefs.map(
+            (ref) => machineLabels.get(ref.environmentId) ?? ref.environmentId,
+          ),
+        ),
+      ].join(" · "),
+      globalScope: group.memberProjectRefs.every(
+        (ref) => machineScope.get(memberKey(ref)) === "all-machines",
+      ),
       title: group.label,
       members,
       until,
@@ -160,14 +193,27 @@ export function DashboardProjects({
     .filter((row) => !row.until)
     .map((row) => {
       const scoped = row.members.filter((m) => m.inScope);
+      const entries = scoped
+        .flatMap((m) => byMember.get(m.key) ?? [])
+        .sort((a, b) => a.rank - b.rank);
+      const requests = entries.filter((entry) => entry.needs);
+      const target = requests[0] ?? entries.find((entry) => !entry.done) ?? entries[0];
       return {
         ...row,
+        target,
+        requests: requests.length,
         ...totals(scoped),
         project: { id: row.id, title: row.title, ...totals(row.members) },
       };
     })
     .filter(({ project }) => project.count || project.running || project.blocked);
-  const active = available.filter((row) => row.count || row.running || row.blocked);
+  const active = available
+    .filter((row) => row.count || row.running || row.blocked)
+    .sort(
+      (a, b) =>
+        Number(!!b.requests) - Number(!!a.requests) ||
+        (a.target?.rank ?? Infinity) - (b.target?.rank ?? Infinity),
+    );
   const hidden = rows.filter((row) => row.until);
   const localRuns = snapshot.running.filter((item) => item.countsAsLocalExecution);
   const visible = (thread: EnvironmentThreadShell) =>
@@ -243,6 +289,23 @@ export function DashboardProjects({
   );
   return (
     <div className="@container space-y-5">
+      <div className="grid grid-cols-2 gap-3 border-b border-border/60 pb-5 @xl:grid-cols-4">
+        {[
+          <T key="needs">Needs you</T>,
+          <T key="runs">Running now</T>,
+          <T key="open">Open threads</T>,
+          <T key="done">Review to settle</T>,
+        ].map((label, i) => (
+          <div key={label.key} className="text-xs text-muted-foreground">
+            <strong
+              className={`mb-1 block text-2xl font-semibold tabular-nums ${i === 0 ? "text-warning-foreground" : i === 1 ? "text-success-foreground" : i === 2 ? "text-foreground" : "text-muted-foreground"}`}
+            >
+              {[queue.needs.length, queue.running.length, queue.open.length, queue.done.length][i]}
+            </strong>
+            {label}
+          </div>
+        ))}
+      </div>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <details className="min-w-0 grow text-xs">
           <summary className="cursor-pointer py-2 font-medium">
@@ -300,7 +363,7 @@ export function DashboardProjects({
           </Button>
         </div>
       ) : null}
-      <div className="grid gap-7 @2xl:grid-cols-[minmax(0,1.14fr)_minmax(0,1fr)] @2xl:gap-10">
+      <div className="grid gap-7">
         <section className="min-w-0">
           <div className="flex items-baseline justify-between gap-2 pb-3">
             <h2 className="text-base font-semibold">
@@ -315,54 +378,112 @@ export function DashboardProjects({
               <T>No visible projects in this selection.</T>
             </p>
           ) : null}
-          {active.map((row) => (
-            <div key={row.id} className="border-t border-border/60">
-              <div className="flex items-center gap-3 py-3">
-                <FolderIcon className="size-4 shrink-0 text-muted-foreground" />
-                <div className="min-w-0 grow">
-                  <h3 className="text-sm font-medium wrap-anywhere">{row.title}</h3>
-                  <div className="flex flex-wrap gap-1 text-xs text-muted-foreground">
-                    <span>
-                      <T>Threads</T> · {row.count}
-                    </span>
-                    <span>
-                      {" "}
-                      · <T>Active</T> · {row.running}
-                    </span>
-                    {row.blocked ? (
-                      <span className="text-warning-foreground">
-                        {" "}
-                        · <T>Requests</T> · {row.blocked}
-                      </span>
-                    ) : null}
+          <input
+            type="search"
+            className="mb-3 w-full rounded-md border border-border px-3 py-2 text-sm"
+            aria-label={gt`Filter projects`}
+            placeholder={gt`Filter projects`}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <div className="hidden grid-cols-[1fr_1fr_5rem_5rem_1.4fr_6rem] gap-3 bg-muted/40 py-2 text-xs text-muted-foreground @3xl:grid">
+            <span>
+              <T>Project</T>
+            </span>
+            <span>
+              <T>Machines</T>
+            </span>
+            <span>
+              <T>Needs you</T>
+            </span>
+            <span>
+              <T>Active</T>
+            </span>
+            <span>
+              <T>Next action</T>
+            </span>
+            <span />
+          </div>
+          {active
+            .filter((row) => row.title.toLowerCase().includes(query.trim().toLowerCase()))
+            .map((row) => (
+              <div key={row.id} className="border-t border-border/60">
+                <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,0.65fr)] items-center gap-3 py-3 @3xl:grid-cols-[1fr_1fr_5rem_5rem_1.4fr_6rem]">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <FolderIcon className="size-4 shrink-0 text-muted-foreground" />
+                    <div className="min-w-0 grow">
+                      <h3 className="text-sm font-medium wrap-anywhere">{row.title}</h3>
+                      <div className="flex flex-wrap gap-1 text-xs text-muted-foreground">
+                        <span>
+                          <T>Threads</T> · {row.count}
+                        </span>
+                        <span className="@3xl:hidden">
+                          {" "}
+                          · <T>Active</T> · {row.running}
+                        </span>
+                        {row.blocked ? (
+                          <span className="text-warning-foreground">
+                            {" "}
+                            · <T>Requests</T> · {row.blocked}
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
                   </div>
+                  <span className="min-w-0 text-xs wrap-anywhere text-muted-foreground">
+                    {row.machines}
+                  </span>
+                  <span className="hidden tabular-nums @3xl:block">{row.requests}</span>
+                  <span className="hidden tabular-nums @3xl:block">{row.running}</span>
+                  {row.target ? (
+                    <button
+                      type="button"
+                      className="truncate text-left text-sm hover:underline"
+                      onClick={() => {
+                        if (row.target) onPick(row.target.key);
+                      }}
+                    >
+                      {row.target.thread.title}
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+                  <Button
+                    size="xs"
+                    variant="ghost"
+                    disabled={locked}
+                    aria-expanded={edit?.group === row.id}
+                    aria-label={gt`Snooze ${{ title: row.title }}`}
+                    onClick={() =>
+                      setEdit(
+                        edit?.group === row.id
+                          ? null
+                          : { group: row.id, before: snoozes, revision },
+                      )
+                    }
+                  >
+                    <MoonIcon />
+                    <T>Snooze</T>
+                  </Button>
                 </div>
-                <Button
-                  size="xs"
-                  variant="ghost"
-                  disabled={locked}
-                  aria-expanded={edit?.group === row.id}
-                  aria-label={gt`Snooze ${{ title: row.title }}`}
-                  onClick={() =>
-                    setEdit(
-                      edit?.group === row.id ? null : { group: row.id, before: snoozes, revision },
-                    )
-                  }
-                >
-                  <MoonIcon />
-                  <T>Snooze</T>
-                </Button>
+                {edit?.group === row.id ? (
+                  <div
+                    ref={focusEditor}
+                    className="mb-3 rounded-md border border-border bg-muted/30 p-3"
+                  >
+                    <p className="text-xs text-muted-foreground">
+                      <T>Snooze</T> ·{" "}
+                      {row.globalScope && core.status === "online" ? (
+                        <T>All machines</T>
+                      ) : (
+                        row.machines
+                      )}
+                    </p>
+                    {editor([row])}
+                  </div>
+                ) : null}
               </div>
-              {edit?.group === row.id ? (
-                <div
-                  ref={focusEditor}
-                  className="mb-3 rounded-md border border-border bg-muted/30 p-3"
-                >
-                  {editor([row])}
-                </div>
-              ) : null}
-            </div>
-          ))}
+            ))}
           {hidden.length ? (
             <details open className="mt-3 text-xs">
               <summary className="cursor-pointer py-2 text-muted-foreground">
@@ -398,6 +519,7 @@ export function DashboardProjects({
             </details>
           ) : null}
         </section>
+        <Capacity guidance={guidance} nowMs={nowMs} />
         <section className="min-w-0">
           <h2 className="pb-3 text-base font-semibold">
             <T>Quota pacing</T>

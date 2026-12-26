@@ -25,7 +25,13 @@ const projects = S.Struct({
   revision,
   generatedAt: time,
   sources: S.Array(source),
-  projects: S.Array(S.Struct({ projectKey: id, members: S.NonEmptyArray(member) })),
+  projects: S.Array(
+    S.Struct({
+      projectKey: id,
+      snoozeScope: S.optionalKey(S.String),
+      members: S.NonEmptyArray(member),
+    }),
+  ),
   snoozes: S.Array(snooze),
 });
 const overview = S.Struct({
@@ -40,9 +46,11 @@ const overview = S.Struct({
     }),
   ),
   quota: S.Struct({
+    sources: S.optionalKey(S.Array(S.Struct({ state: S.String, coverage: S.String }))),
     accounts: S.Array(
       S.Struct({
         accountId: id,
+        shared: S.optionalKey(S.Boolean),
         workspaceId: S.optionalKey(id),
         environmentIds: S.NonEmptyArray(id),
         measuredAt: S.NullOr(time),
@@ -171,6 +179,7 @@ export function createCoreClient(input: unknown, primaryId = "local") {
         sources: result.sources.map(desktopRef),
         priorities: result.priorities.map((item) => ({ ...item, thread: desktopRef(item.thread) })),
         quota: {
+          ...result.quota,
           accounts: result.quota.accounts.map((account) => ({
             ...account,
             environmentIds: Arr.map(account.environmentIds, toDesktop),

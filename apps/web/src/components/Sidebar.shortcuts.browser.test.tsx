@@ -35,6 +35,18 @@ vi.mock(import("~/state/server"), async (original) => {
   return { ...actual, primaryServerKeybindingsAtom: Atom.make(keybindings) };
 });
 
+it("opens Wrapped from the Sidequest dashboard", async () => {
+  using _environment = installFakeEnvironment([threadWithHistory("thread-a", 1)]);
+  await page.viewport(1400, 900);
+  await using app = await openApp("/");
+  await expect.element(page.getByRole("heading", { name: "Dashboard", exact: true })).toBeVisible();
+  await userEvent.click(page.getByRole("button", { name: "Wrapped 2026" }));
+  await vi.waitFor(() => expect(app.router.history.location.pathname).toBe("/wrapped"));
+  await expect
+    .element(page.getByRole("heading", { name: /Your year in T3 Code|Not enough prompts/ }))
+    .toBeVisible();
+});
+
 it("keeps custom thread shortcuts working after the composer takes focus", async () => {
   const first = threadWithHistory("thread-a", 1);
   const second = threadWithHistory("thread-b", 1);

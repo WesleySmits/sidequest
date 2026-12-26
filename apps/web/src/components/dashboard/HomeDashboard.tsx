@@ -1,3 +1,6 @@
+import { focusQueue } from "./focusQueue";
+import { snoozedMembers } from "./projectSnooze";
+import { useSnoozeGroups, useEffectiveRules } from "./useProjectRules";
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
@@ -114,7 +117,8 @@ export function HomeDashboard() {
       window: makeWindow(1, new Date(effectiveNowMs), "day"),
     });
   }
-  const [workspace, setWorkspace] = useState(false);
+  const [page, setPage] = useState<"focus" | "projects" | "inbox">("focus");
+  const [picked, pick] = useState<string | null>(null);
 
   const [selectedEnvironmentId, setSelectedEnvironmentId] = useState<EnvironmentId | null>(null);
   const [lastDashboardVisitMs] = useState(readLastDashboardVisitMs);
@@ -207,6 +211,17 @@ export function HomeDashboard() {
     ),
   );
   const core = useCore();
+  const groups = useSnoozeGroups();
+  const queue = focusQueue(
+    threads,
+    delegatedUnderParent,
+    nowIso,
+    activeFilter,
+    snoozedMembers(groups, useEffectiveRules()),
+    snapshot,
+    core.overview,
+    liveShellEnvironmentIds,
+  );
   const quota = core.overview?.quota;
   const burnGuidance = resolveQuotaBurnGuidance(
     connectedLimitPresentations,
@@ -254,9 +269,7 @@ export function HomeDashboard() {
         </div>
         <div className="flex shrink-0 items-center gap-1.5 [-webkit-app-region:no-drag]">
           {isElectron ? <CoreStatus /> : null}
-          <Button size="sm" variant="ghost" onClick={() => setWorkspace(!workspace)}>
-            {workspace ? <T>Overview</T> : <T>Workspace</T>}
-          </Button>
+
           <Button
             size="sm"
             variant="ghost"
@@ -289,24 +302,50 @@ export function HomeDashboard() {
 
       <ScrollArea className="min-h-0 flex-1">
         <WorkspacePageContainer width="expanded" className="gap-3 pt-3">
-          <HomeDashboardFleetStrip
-            machines={fleetMachines}
-            selectedEnvironmentId={activeFilter}
-            onSelectEnvironment={setSelectedEnvironmentId}
-            usageCostUsd={usageForToday ? usageForToday.costUsd : null}
-            usageTotalTokens={usageForToday?.totalTokens ?? 0}
-            usageIsPending={usage.isPending}
-            usageReportingCount={usageReportingCount}
-            usageTotalEnvironments={usageTotalEnvironments}
-            quotaWarning={warningCoveredByVisibleCards ? null : quotaWarning}
-          />
-
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2">
+            <div className="flex flex-wrap items-center gap-1">
+              {(["focus", "projects", "inbox"] as const).map((tab) => (
+                <Button
+                  key={tab}
+                  size="sm"
+                  aria-pressed={page === tab}
+                  variant={page === tab ? "secondary" : "ghost-muted"}
+                  onClick={() => setPage(tab)}
+                >
+                  {tab === "focus" ? (
+                    <T>Workspace</T>
+                  ) : tab === "projects" ? (
+                    <T>Projects</T>
+                  ) : (
+                    <T>Open threads</T>
+                  )}
+                </Button>
+              ))}
+            </div>
+            <HomeDashboardFleetStrip
+              machines={fleetMachines}
+              selectedEnvironmentId={activeFilter}
+              onSelectEnvironment={(id) => {
+                pick(null);
+                setSelectedEnvironmentId(id);
+              }}
+              usageCostUsd={usageForToday ? usageForToday.costUsd : null}
+              usageTotalTokens={usageForToday?.totalTokens ?? 0}
+              usageIsPending={usage.isPending}
+              usageReportingCount={usageReportingCount}
+              usageTotalEnvironments={usageTotalEnvironments}
+              quotaWarning={page !== "focus" && warningCoveredByVisibleCards ? null : quotaWarning}
+            />
+          </div>
           <ThreadSummaries overview={core.overview}>
-            {workspace ? (
+            {page !== "projects" ? (
               <>
-                <HomeDashboardBurnGuidance guidance={burnGuidance} nowMs={effectiveNowMs} />
+                {page === "inbox" ? (
+                  <HomeDashboardBurnGuidance guidance={burnGuidance} nowMs={effectiveNowMs} />
+                ) : null}
 
                 <HomeDashboardWorkspace
+                  panel={page === "focus" ? { queue, picked, pick, guidance: burnGuidance } : null}
                   threads={threads}
                   projects={projectByKey}
                   environments={environments}
@@ -326,6 +365,12 @@ export function HomeDashboard() {
               </>
             ) : (
               <DashboardProjects
+                groups={groups}
+                queue={queue}
+                onPick={(key) => {
+                  pick(key);
+                  setPage("focus");
+                }}
                 key={activeFilter ?? "all"}
                 threads={threads}
                 delegatedUnderParent={delegatedUnderParent}

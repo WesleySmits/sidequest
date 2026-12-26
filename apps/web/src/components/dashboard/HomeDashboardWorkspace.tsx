@@ -1,3 +1,4 @@
+import { DashboardFocus, type FocusPanel } from "./DashboardFocus";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
@@ -36,6 +37,7 @@ import {
 } from "./homeDashboardWorkspace.logic";
 
 export function HomeDashboardWorkspace({
+  panel,
   threads,
   projects,
   environments,
@@ -47,6 +49,7 @@ export function HomeDashboardWorkspace({
   nowIso,
   nowMs,
 }: {
+  panel: FocusPanel | null;
   threads: readonly EnvironmentThreadShell[];
   projects: ReadonlyMap<string, EnvironmentProject>;
   environments: readonly EnvironmentPresentation[];
@@ -182,6 +185,16 @@ export function HomeDashboardWorkspace({
         acknowledge(scopeThreadRef(item.thread.environmentId, item.thread.id), wokeAt);
     },
   };
+  if (panel)
+    return (
+      <DashboardFocus
+        {...panel}
+        projects={projects}
+        environments={environments}
+        actions={actions}
+        nowMs={nowMs}
+      />
+    );
   const outsideRequests = allAttention.filter(
     (item) => needsDashboardDecision(item) && !inDashboardScope(item.thread, focus),
   ).length;
