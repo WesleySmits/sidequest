@@ -1,6 +1,6 @@
 import type { Overview } from "./api";
 
-export function pulseChoice<T extends { environmentId: string; id: string }>(
+export function pulseRanking<T extends { environmentId: string; id: string }>(
   overview: Overview,
   visible: readonly T[],
   filter: string | null,
@@ -11,16 +11,23 @@ export function pulseChoice<T extends { environmentId: string; id: string }>(
       .map((s) => s.environmentId),
   );
   const threads = new Map(visible.map((t) => [JSON.stringify([t.environmentId, t.id]), t]));
+  const ranked: { thread: T; reasonText: string; code: string }[] = [];
   for (const item of overview.priorities) {
     const { environmentId, threadId } = item.thread;
-    if (
-      (filter !== null && filter !== environmentId) ||
-      !live.has(environmentId) ||
-      item.reason.code === "done-no-action"
-    )
-      continue;
+    if ((filter !== null && filter !== environmentId) || !live.has(environmentId)) continue;
     const thread = threads.get(JSON.stringify([environmentId, threadId]));
-    if (thread) return { thread, reasonText: item.reason.summary };
+    if (thread) ranked.push({ thread, reasonText: item.reason.summary, code: item.reason.code });
   }
-  return undefined;
+  return ranked;
+}
+
+export function pulseChoice<T extends { environmentId: string; id: string }>(
+  overview: Overview,
+  visible: readonly T[],
+  filter: string | null,
+) {
+  const first = pulseRanking(overview, visible, filter).find(
+    (item) => item.code !== "done-no-action",
+  );
+  return first && { thread: first.thread, reasonText: first.reasonText };
 }

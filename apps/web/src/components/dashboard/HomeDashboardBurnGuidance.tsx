@@ -49,7 +49,7 @@ function RecommendationLabel({
   }
 }
 
-function formatResetCountdown(
+export function formatResetCountdown(
   resetAtMs: number | null,
   nowMs: number,
   m: ReturnType<typeof useMessages>,

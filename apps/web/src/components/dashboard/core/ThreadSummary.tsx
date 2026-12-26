@@ -36,6 +36,13 @@ export function ThreadSummaries({
 }
 
 type RowThread = { environmentId: string; id: string; title: string; updatedAt: string };
+export function useCurrentSummary(thread: RowThread | undefined) {
+  const cards = use(Cards);
+  if (!thread) return;
+  const card = cards?.get(summaryKey(thread.environmentId, thread.id));
+  return card?.summarizedUpdatedAt === thread.updatedAt ? card : undefined;
+}
+
 export function SummaryRow({ thread, children }: { thread: RowThread; children?: ReactNode }) {
   const cards = use(Cards);
   if (!cards?.size) return children;
