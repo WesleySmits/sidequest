@@ -1,8 +1,6 @@
-import {
-  resolveEnvironmentMachineKind,
-  type EnvironmentId,
-  type HostPressure,
-} from "@t3tools/contracts";
+import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+import { type EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { type HostPressure } from "@t3tools/contracts/resourceTelemetry";
 import { formatTokens, formatUsd } from "@t3tools/shared/usageFormat";
 import { Link } from "@tanstack/react-router";
 import { T, Var, part, plural, useGT, useLocale } from "gt-react";

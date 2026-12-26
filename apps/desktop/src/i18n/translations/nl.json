@@ -2,30 +2,17 @@
   "eb8939d7f18bd058": "T3 Code kon niet worden gestart",
   "eb7a98801da6a8d7": "Deze T3-hoofdmap is niet beschikbaar",
   "a296e790f9a214aa": ["Overschakelen naar ", ["requestedApp"], "?"],
-  "0ce4afa127b42905": [
-    "Overschakelen sluit ",
-    ["runningApp"],
-    ". Opdrachten in lokale terminals stoppen en actieve agents kunnen worden onderbroken."
-  ],
+  "0ce4afa127b42905": ["Overschakelen sluit ", ["runningApp"], ". Opdrachten in lokale terminals stoppen en actieve agents kunnen worden onderbroken."],
   "ca6445ddae9080f7": ["Overschakelen naar ", ["requestedApp"]],
   "a1f25b9eb19f653d": ["Kan niet overschakelen naar ", ["requestedApp"]],
   "e596d72661bcd5cc": "Controleer of de app nog is geïnstalleerd en of je toestemming hebt om deze te openen.",
-  "bc6141a0927f0417": [
-    ["runningApp"],
-    " wordt na dit bericht gesloten. Open ",
-    ["requestedApp"],
-    " zelf om door te gaan."
-  ],
+  "bc6141a0927f0417": [["runningApp"], " wordt na dit bericht gesloten. Open ", ["requestedApp"], " zelf om door te gaan."],
   "64e0499bb84f2dbc": "Voer de hoofd-URL in van een actieve T3 Code-ontwikkelserver op dit apparaat, je LAN of je tailnet.",
   "be9c862bf6362cf6": "Voer het volledige pad in naar een buildmap met index.html.",
   "2fcf62b16083c240": "Kon de frontendvoorkeur niet opslaan",
   "e65bbe9fcd576a10": "OK",
   "0d4569fb5cff90e0": "Controleren op een nieuwere versie…",
-  "be924a534cb8ecc5": [
-    "Versie ",
-    ["version"],
-    " is beschikbaar. Deze bevat mogelijk een oplossing."
-  ],
+  "be924a534cb8ecc5": ["Versie ", ["version"], " is beschikbaar. Deze bevat mogelijk een oplossing."],
   "72dea87608e4858d": ["Updaten naar ", ["version"]],
   "6c20f0e321c37953": [["version"], " downloaden."],
   "c94fd55a1205c79a": [["version"], " downloaden (", ["percent"], "%)."],
@@ -37,13 +24,9 @@
   "2a1bb6d6e945a5e9": "Details kopiëren",
   "36376190a4b2e0fa": "Stoppen",
   "8ac85f6f6b935f15": "De server heeft geen uitvoer geschreven.",
+  "7ac6c5e098aabe51": "wslpath timed out waiting for WSL to respond.",
   "4b99117c06a10209": ["Versie ", ["version"], ". Logs: ", ["logDir"]],
-  "c7854618856ecd2f": [
-    "Versie ",
-    ["version"],
-    ". T3 Code probeert het op de achtergrond opnieuw. Logs: ",
-    ["logDir"]
-  ],
+  "c7854618856ecd2f": ["Versie ", ["version"], ". T3 Code probeert het op de achtergrond opnieuw. Logs: ", ["logDir"]],
   "4f12f349194f1c68": "WSL-backend is nog steeds niet beschikbaar",
   "1f0546c43b56fda7": "T3 Code gebruikt de Windows-backend voor deze start en probeert WSL opnieuw wanneer de app de volgende keer start.",
   "1d2cdba7f33a334f": "WSL-backend kon niet starten",
@@ -54,26 +37,8 @@
     ["flag"],
     "` mee. Open T3 Code daarna opnieuw. Je kunt ook een aparte T3CODE_HOME instellen en koppelen met de actieve server."
   ],
-  "da633553704329ef": [
-    "De T3 Code-achtergrondservice gebruikt deze T3-hoofdmap (PID ",
-    ["pid"],
-    ", poort ",
-    ["port"],
-    ", versie ",
-    ["version"],
-    "). Stop deze met `",
-    ["command"],
-    "` en open T3 Code opnieuw. Je kunt ook een aparte T3CODE_HOME instellen en koppelen met de actieve server."
-  ],
-  "8d2a42527fff502b": [
-    "De T3 Code-achtergrondservice gebruikt deze T3-hoofdmap (PID ",
-    ["pid"],
-    ", poort ",
-    ["port"],
-    "). Stop deze met `",
-    ["command"],
-    "` en open T3 Code opnieuw. Je kunt ook een aparte T3CODE_HOME instellen en koppelen met de actieve server."
-  ],
+  "da633553704329ef": ["De T3 Code-achtergrondservice gebruikt deze T3-hoofdmap (PID ", ["pid"], ", poort ", ["port"], ", versie ", ["version"], "). Stop deze met `", ["command"], "` en open T3 Code opnieuw. Je kunt ook een aparte T3CODE_HOME instellen en koppelen met de actieve server."],
+  "8d2a42527fff502b": ["De T3 Code-achtergrondservice gebruikt deze T3-hoofdmap (PID ", ["pid"], ", poort ", ["port"], "). Stop deze met `", ["command"], "` en open T3 Code opnieuw. Je kunt ook een aparte T3CODE_HOME instellen en koppelen met de actieve server."],
   "57a607f86f2e172e": [
     "Een andere T3 Code-server (bijvoorbeeld `t3 serve`, of een server gestart via SSH) gebruikt deze T3-hoofdmap (PID ",
     ["pid"],
@@ -157,17 +122,7 @@
   "2a756fa33474e953": "Herstarten",
   "ff98238d55935e08": "Controleren op updates mislukt",
   "fd5639b545281ae6": "Kon niet controleren op updates.",
-  "e370358afa225f8f": [
-    "Deze ",
-    ["build"],
-    "-build kan niet zelfstandig updaten vanaf het ",
-    ["saved"],
-    "-kanaal. Zet het updatekanaal terug op ",
-    ["build"],
-    ", of gebruik Bekijken naast Updatekanaal om opnieuw over te schakelen naar ",
-    ["saved"],
-    "."
-  ],
+  "e370358afa225f8f": ["Deze ", ["build"], "-build kan niet zelfstandig updaten vanaf het ", ["saved"], "-kanaal. Zet het updatekanaal terug op ", ["build"], ", of gebruik Bekijken naast Updatekanaal om opnieuw over te schakelen naar ", ["saved"], "."],
   "1f5f812f6dfbddce": "Er is een onbekende fout opgetreden. Probeer het later opnieuw.",
   "21f3082feec7a4a3": "Updates niet beschikbaar",
   "f50c240922fc42a6": "Automatische updates zijn momenteel niet beschikbaar.",

@@ -1,5 +1,5 @@
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts";
+import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 import { Link } from "@tanstack/react-router";
 import { T, Var, part, plural, useGT, useMessages } from "gt-react";
 import { ClockIcon, GitBranchIcon, LayersIcon, TriangleAlertIcon } from "lucide-react";

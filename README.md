@@ -14,6 +14,8 @@ This fork adds a desktop dashboard and an optional local connection to Brain, a 
 - **Core adapter.** A loopback-only Node.js adapter that passes five fixed requests from the desktop app to a local Core (`apps/web/scripts/t3-core-desktop.mjs`, `pnpm --filter @t3tools/web core:desktop`).
 - **Translations.** The new interface texts in every locale, and Dutch (`nl`) as a twelfth language for the web, desktop and mobile clients, with a catalog integrity test (`apps/web/src/i18n/catalogs.test.ts`).
 
+It works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, GitHub Copilot, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, T3 Code can control it.
+
 [Connect the custom desktop dashboard to Brain](./docs/user/t3-core-dashboard.md) describes setup, the credentials and routes, behavior offline and the quota pseudonyms.
 
 ## Base and provenance
@@ -21,11 +23,11 @@ This fork adds a desktop dashboard and an optional local connection to Brain, a 
 | Item         | Value                                                                                                                                                                                                                            |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Upstream     | [github.com/pingdotgg/t3code](https://github.com/pingdotgg/t3code)                                                                                                                                                               |
-| Base commit  | `22832409ffc6daf459c00cf18f931fe00179d332`                                                                                                                                                                                       |
-| Base tag     | `v0.1.17-nightly.20261218.6418` (Nightly 6418)                                                                                                                                                                                   |
-| Fork changes | One commit on top of the base: the dashboard, the Core adapter, its documentation, translations, Sidequest web branding, sidebar and route wiring, `packages/shared/src/usageLimits.ts` and a second copyright line in `LICENSE` |
+| Base commit  | `54edf6af83e72fefa86c2977afdd762b9075101c`                                                                                                                                                                                       |
+| Base tag     | `v0.1.18-nightly.20261226.6805` (Nightly 6805)                                                                                                                                                                                   |
+| Fork changes | Dashboard, Focus queue, Core adapter, Yapper, translations, branding, navigation, usage limits and licensing. |
 
-`git diff 22832409 HEAD` shows every change in this fork, including this README. Files outside that diff are upstream and unchanged.
+`git diff 54edf6af83 HEAD` shows every change in this fork, including this README. Files outside that diff are upstream and unchanged.
 
 ## Build from source
 

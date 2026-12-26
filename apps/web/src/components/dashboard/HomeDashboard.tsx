@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { makeWindow } from "@t3tools/shared/usageFormat";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useLocale } from "gt-react";

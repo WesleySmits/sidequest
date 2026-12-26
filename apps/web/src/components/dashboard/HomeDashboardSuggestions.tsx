@@ -1,5 +1,5 @@
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import type { ThreadGroup } from "@t3tools/contracts";
+import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
 import { Link } from "@tanstack/react-router";
 import { T, Var, useGT, useLocale } from "gt-react";
 import { useState } from "react";
